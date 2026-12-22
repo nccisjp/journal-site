@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archives | Japanese Religions</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #fff;
+    color: #1b1919;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 16px;
+  }
+
+  .top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 30px;
+  }
+
+  .left {
+    width: 170px;
+    flex-shrink: 0;
+  }
+
+  .journal-title {
+    border-top: 3px solid #1b1919;
+    border-bottom: 3px solid #1b1919;
+    padding: 6px 0 5px;
+    line-height: 0.94;
+  }
+
+  .journal-title .large {
+    font-size: 31px;
+    letter-spacing: -1.3px;
+  }
+
+  .journal-title .small {
+    font-size: 17px;
+    line-height: 1.12;
+  }
+
+  .volume-display {
+    display: flex;
+    align-items: center;
+    margin-top: 8px;
+    height: 125px;
+  }
+
+  .volume-word {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 27px;
+    line-height: 1;
+  }
+
+  .volume-number {
+    font-size: 145px;
+    letter-spacing: -13px;
+    line-height: 0.85;
+    margin-left: 1px;
+  }
+
+  nav {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 26px;
+    padding-top: 2px;
+  }
+
+  nav a {
+    color: #111;
+    font-size: 13px;
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 5px 0;
+  }
+
+  nav a.active {
+    border-top: 2px solid #e52b20;
+    border-bottom: 2px solid #e52b20;
+    padding: 5px 0;
+    margin-top: -2px;
+  }
+
+  .archive-section {
+    width: 185px;
+    margin-left: auto;
+    margin-right: 35px;
+    margin-top: -125px;
+    font-size: 10px;
+  }
+
+  .archive-intro {
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .archive-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .archive-list li {
+    line-height: 1.2;
+  }
+
+  .archive-list a {
+    color: #1b1919;
+    text-decoration: none;
+  }
+
+  .archive-list a:hover {
+    color: #e52b20;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 650px) {
+    .top {
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    nav {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+    }
+
+    .archive-section {
+      width: auto;
+      margin: 35px 0 0;
+      font-size: 13px;
+    }
+
+    .archive-list li {
+      margin-bottom: 5px;
+    }
+  }
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <div class="top">
+
+    <div class="left">
+      <div class="journal-title">
+        <div class="large">JAPANESE</div>
+        <div class="large">RELIGIONS</div>
+        <div class="small">NCC CENTER FOR THE STUDY</div>
+        <div class="small">OF JAPANESE RELIGIONS</div>
+      </div>
+
+      <div class="volume-display">
+        <span class="volume-word">volume</span>
+        <span class="volume-number">47</span>
+      </div>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <a href="editorial-board.html">EDITORIAL BOARD</a>
+      <a href="submit.html">SUBMIT</a>
+      <a href="archives.html" class="active" aria-current="page">ARCHIVES</a>
+      <a href="isjp.html">ISJP</a>
+    </nav>
+
+  </div>
+
+  <section class="archive-section">
+    <p class="archive-intro">
+      To view past issues of Japanese Religions,
+      please open the PDF files below.
+    </p>
+
+    <ul class="archive-list" id="archive-list"></ul>
+  </section>
+
+</div>
+
+<script>
+  const archiveList = document.getElementById("archive-list");
+
+  // Add the actual PDF URLs here as they become available.
+  const pdfLinks = {
+    // 47: "pdfs/volume47.pdf",
+    // 46: "pdfs/volume46.pdf",
+  };
+
+  for (let volume = 47; volume >= 1; volume--) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+
+    link.textContent = "Vol. " + volume;
+
+    if (pdfLinks[volume]) {
+      link.href = pdfLinks[volume];
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    } else {
+      link.href = "#";
+      link.addEventListener("click", function(event) {
+        event.preventDefault();
+        alert("PDF for Volume " + volume + " is not yet linked.");
+      });
+    }
+
+    item.appendChild(link);
+    archiveList.appendChild(item);
+  }
+</script>
+
+</body>
+</html>
