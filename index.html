@@ -1,84 +1,87 @@
----
----
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Japanese Religions</title>
-  <style>
-    body { margin:0; color:#27221b; background:#faf8f3; font:1rem/1.6 system-ui,sans-serif }
-    .wrap { width:min(64rem,calc(100% - 2rem)); margin:auto }
-    header { background:#fff; padding:1.25rem 0 0; border-bottom:1px solid #ded5c4 }
-    .publisher, h1, h2, h3 { font-family:Georgia,serif }
-    .publisher { text-align:center; font-size:1.3rem; margin:0 0 .9rem }
-    nav { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem 1.5rem; margin-bottom:1rem }
-    a { color:#644714; text-underline-offset:.2em }
-    a:focus-visible { outline:2px solid #644714; outline-offset:4px }
-    img { max-width:100%; height:auto; display:block }
-    .banner { width:100% }
-    main { padding:2rem 0 }
-    h1,h2,h3 { line-height:1.2; margin:.25em 0 .45em }
-    h1 { font-size:clamp(2rem,5vw,3rem) }
-    h2 { font-size:1.8rem }
-    h3 { font-size:1.45rem }
-    section { margin-top:2rem }
-    article { padding:1.4rem; background:#fff; border:1px solid #ded5c4; border-top:3px solid #ac8744 }
-    .cover { width:10rem; margin-bottom:1rem }
-    .issue-meta { margin:0; font-size:.95rem }
-    .actions { display:flex; flex-wrap:wrap; gap:1rem }
-    li { margin:.4rem 0 }
-    footer { border-top:1px solid #ded5c4; padding:1rem 0 }
-  </style>
+  <meta name="description" content="Japanese Religions, published by the NCC Center for the Study of Japanese Religions.">
+  <title>Japanese Religions | NCC Center for the Study of Japanese Religions</title>
+  <link rel="icon" href="assets/jr-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <p class="publisher">NCC Center for the Study of Japanese Religions</p>
-    <nav aria-label="Journal">
-      <a href="#current">Featured issue</a>
-      <a href="#archive">Issue archive</a>
-      <a href="https://nccisjpnew.wixsite.com/nccisjp/%E8%A4%87%E8%A3%BD-japanese-religions-4">Submission guidelines</a>
-      <a href="https://nccisjpnew.wixsite.com/nccisjp/%E8%A4%87%E8%A3%BD-japanese-religions-3">Editorial board</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="masthead" href="#home" aria-label="Japanese Religions home">
+      <span class="masthead-rule"></span>
+      <span class="masthead-title">JAPANESE<br>RELIGIONS</span>
+      <span class="masthead-rule masthead-rule-bottom"></span>
+      <span class="masthead-subtitle">NCC CENTER FOR THE STUDY<br>OF JAPANESE RELIGIONS</span>
+      <span class="masthead-rule masthead-rule-last"></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#editorial-board">EDITORIAL BOARD</a>
+      <a href="#submit">SUBMIT</a>
+      <a class="active" href="#archives">ARCHIVES</a>
     </nav>
-    <img class="banner" src="{{ '/assets/banner.webp' | relative_url }}" alt="" width="2048" height="288">
-  </div>
-</header>
-<main class="wrap">
-  <h1>Japanese Religions</h1>
-  <p>A peer-reviewed journal publishing research and reviews on Japanese religions.</p>
-  {% assign featured = site.data.issues | first %}
-  <section id="current">
-    <h2>Featured issue</h2>
-    <article>
-      {% if featured.cover != empty %}
-      <img class="cover" src="{{ featured.cover | relative_url }}" alt="">
-      {% endif %}
-      <p class="issue-meta">Volume {{ featured.volume }}{% if featured.number and featured.number != empty %}, Issue {{ featured.number }}{% endif %} ({{ featured.year }})</p>
-      <h3>{{ featured.title | escape }}</h3>
-      <div class="actions">
-        {% if featured.jstage and featured.jstage != empty %}
-        <a href="{{ featured.jstage | escape }}">Read the issue on J-STAGE</a>
-        {% elsif featured.pdf == nil or featured.pdf == empty %}
-        <strong>Forthcoming</strong>
-        {% endif %}
-        {% if featured.pdf != empty %}
-        <a href="{{ featured.pdf | relative_url }}">Download issue PDF</a>
-        {% endif %}
+    <a class="red-disc" href="#home" aria-label="Back to home"></a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="issue-identity">
+        <div class="volume-lockup">
+          <span class="volume-word">volume</span>
+          <span class="volume-number">46</span>
+        </div>
+        <p class="issue-meta">ISSUE 2 · 2025</p>
+        <p class="issue-title">The Body Religious, Part 2</p>
       </div>
-    </article>
-  </section>
-  <section id="archive">
-    <h2>Issue archive</h2>
-    <ul>
-      {% for issue in site.data.issues %}
-      <li>{% if issue.jstage and issue.jstage != empty %}<a href="{{ issue.jstage | escape }}">{{ issue.title | escape }}</a>{% elsif issue.pdf and issue.pdf != empty %}<a href="{{ issue.pdf | relative_url }}">{{ issue.title | escape }}</a>{% else %}{{ issue.title | escape }} <strong>(Forthcoming)</strong>{% endif %} · Vol. {{ issue.volume }}{% if issue.number and issue.number != empty %}, No. {{ issue.number }}{% endif %} ({{ issue.year }})</li>
-      {% endfor %}
-    </ul>
-    <p><a href="https://nccisjpnew.wixsite.com/nccisjp/%E8%A4%87%E8%A3%BD-japanese-religions-2">Browse the existing NCC archive</a></p>
-  </section>
-</main>
-<footer><div class="wrap">Online ISSN 2760-1781 · Print ISSN 0448-8954</div></footer>
+
+      <div class="journal-intro">
+        <p><em>Japanese Religions</em> is a peer-reviewed journal published by the NCC Center for the Study of Japanese Religions. It offers scholarly articles on the religions of Japan, from historical perspectives to contemporary issues.</p>
+      </div>
+
+      <div class="monogram-wrap" aria-label="Japanese Religions monogram">
+        <div class="giant-monogram" aria-hidden="true">JR</div>
+        <p class="monogram-caption">JAPANESE RELIGIONS</p>
+      </div>
+    </section>
+
+    <section class="feature-row" id="archives">
+      <article class="latest-feature">
+        <div class="cover" aria-label="Illustrated placeholder for the issue cover">
+          <span class="cover-title">JAPANESE<br>RELIGIONS</span>
+          <span class="cover-jr">JR</span>
+          <span class="cover-caption">NCC CENTER</span>
+        </div>
+        <div class="latest-copy">
+          <h2>LATEST ISSUE</h2>
+          <p class="latest-title"><em>Japanese Religions</em> 46 (2) · 2025<br><em>The Body Religious, Part 2</em></p>
+          <a class="underlined-link" href="https://www.jstage.jst.go.jp/browse/jrxisjp/46/2/_contents/-char/en" target="_blank" rel="noopener noreferrer">READ ON J-STAGE <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="archive-feature">
+        <h2>BROWSE THE ARCHIVE</h2>
+        <p>Explore past issues of <em>Japanese Religions</em>, including articles and abstracts.</p>
+        <a class="underlined-link" href="https://www.jstage.jst.go.jp/browse/jrxisjp/" target="_blank" rel="noopener noreferrer">VIEW ARCHIVE <span aria-hidden="true">→</span></a>
+      </article>
+    </section>
+
+    <section class="additional-links" aria-label="Journal information">
+      <article id="editorial-board">
+        <h2>EDITORIAL BOARD</h2>
+        <p>Add the approved editorial board names and affiliations here.</p>
+      </article>
+      <article id="submit">
+        <h2>SUBMIT</h2>
+        <p>Add the official submission guidelines and editorial contact details here.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>NCC CENTER FOR THE STUDY OF JAPANESE RELIGIONS <span>·</span> KYOTO, JAPAN <span>·</span> ISSN 0448–8954</p>
+  </footer>
 </body>
 </html>
