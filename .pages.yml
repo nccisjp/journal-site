@@ -1,0 +1,38 @@
+media:
+  input: assets
+  output: /assets
+
+content:
+  - name: volumes
+    label: Journal volumes
+    type: file
+    path: _data/issues.yml
+    format: yaml
+    list: true
+    fields:
+      - name: title
+        label: Volume title
+        type: string
+        required: true
+      - name: volume
+        label: Volume number
+        type: number
+        required: true
+      - name: number
+        label: Issue number (leave blank for annual volumes)
+        type: number
+      - name: year
+        label: Publication year
+        type: number
+        required: true
+      - name: jstage
+        label: J-STAGE link
+        type: string
+      - name: cover
+        label: Cover image
+        type: image
+      - name: pdf
+        label: Volume PDF
+        type: file
+        options:
+          extensions: [pdf]
