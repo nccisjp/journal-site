@@ -55,10 +55,14 @@
       {% if featured.cover != empty %}
       <img class="cover" src="{{ featured.cover | relative_url }}" alt="">
       {% endif %}
-      <p class="issue-meta">Volume {{ featured.volume }}, Issue {{ featured.number }} ({{ featured.year }})</p>
+      <p class="issue-meta">Volume {{ featured.volume }}{% if featured.number and featured.number != empty %}, Issue {{ featured.number }}{% endif %} ({{ featured.year }})</p>
       <h3>{{ featured.title | escape }}</h3>
       <div class="actions">
+        {% if featured.jstage and featured.jstage != empty %}
         <a href="{{ featured.jstage | escape }}">Read the issue on J-STAGE</a>
+        {% elsif featured.pdf == nil or featured.pdf == empty %}
+        <strong>Forthcoming</strong>
+        {% endif %}
         {% if featured.pdf != empty %}
         <a href="{{ featured.pdf | relative_url }}">Download issue PDF</a>
         {% endif %}
@@ -69,7 +73,7 @@
     <h2>Issue archive</h2>
     <ul>
       {% for issue in site.data.issues %}
-      <li><a href="{{ issue.jstage | escape }}">{{ issue.title | escape }}</a> · Vol. {{ issue.volume }}, No. {{ issue.number }} ({{ issue.year }})</li>
+      <li>{% if issue.jstage and issue.jstage != empty %}<a href="{{ issue.jstage | escape }}">{{ issue.title | escape }}</a>{% elsif issue.pdf and issue.pdf != empty %}<a href="{{ issue.pdf | relative_url }}">{{ issue.title | escape }}</a>{% else %}{{ issue.title | escape }} <strong>(Forthcoming)</strong>{% endif %} · Vol. {{ issue.volume }}{% if issue.number and issue.number != empty %}, No. {{ issue.number }}{% endif %} ({{ issue.year }})</li>
       {% endfor %}
     </ul>
     <p><a href="https://nccisjpnew.wixsite.com/nccisjp/%E8%A4%87%E8%A3%BD-japanese-religions-2">Browse the existing NCC archive</a></p>
